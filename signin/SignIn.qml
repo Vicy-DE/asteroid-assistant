@@ -15,8 +15,13 @@ Application {
     outerColor: "#000000"
     leftIndicVisible: false
     topIndicVisible: false
-    // The launcher keeps edge swipes otherwise, which swallows taps on the top row.
-    overridesSystemGestures: true
+    // The launcher keeps edge swipes otherwise, which swallows taps on the top
+    // row. It only takes effect once the window's surface exists.
+    Timer {
+        interval: 500
+        running: true
+        onTriggered: root.overridesSystemGestures = true
+    }
 
     property real zoom: 0.75
 
