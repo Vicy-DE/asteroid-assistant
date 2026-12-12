@@ -12,8 +12,14 @@ button, ask a question, and the answer streams onto the round screen.
 - Follow-up questions in the same conversation, a history of conversations,
   and a confirm step with a 2-second countdown before a question is sent.
 
-Developed and tested on a Fossil Gen 6 (hoki). The package is
-`asteroid-assistant`; the launcher shows it as **Ask**.
+Developed on a Fossil Gen 6 (hoki). The package is `asteroid-assistant`; the
+launcher shows it as **Ask**.
+
+**Status (version 0.1):** recording, transcription upload, streaming
+answers, history, the phone setup page and the ChatGPT sign-in protocol were
+tested on the watch against a local mock of the three services
+(`tools/mock-provider.py`), not yet with real accounts. The on-watch sign-in
+page (Qt WebEngine) is written but not yet built and tested.
 
 ## Using it
 
@@ -66,9 +72,9 @@ The page stops after 5 minutes, after 5 wrong PINs, or when you leave it.
 **It uses plain HTTP inside your local network:** someone who can read the
 traffic of your network could see the keys. Use it only on a network you
 trust, and use separate keys with a spending limit for the watch. A Wi-Fi with
-client isolation (guest networks) can block the phone from reaching the watch;
-the watch's Bluetooth tethering address (192.168.0.1) works from a device
-connected to it.
+client isolation (guest networks) can block the phone from reaching the watch.
+The page is also served on the watch's Bluetooth tethering address
+(192.168.0.1) for a device connected to the watch that way.
 
 You can also type a key on the watch (**Settings → Enter a key on the watch**),
 with the handwriting keyboard. It is slow; the phone page is easier.

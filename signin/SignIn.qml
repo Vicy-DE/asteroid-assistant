@@ -27,12 +27,11 @@ Rectangle {
         visible: SignIn.state === "browser"
         url: SignIn.url
         zoomFactor: root.zoom
-        profile: WebEngineProfile {
-            offTheRecord: true
-        }
+        // A profile without a storage name keeps nothing on disk.
+        profile: WebEngineProfile {}
         onNewWindowRequested: (request) => { web.url = request.requestedUrl }
         onLoadingChanged: (info) => {
-            if (info.status === WebEngineView.LoadFailedStatus && SignIn.state === "browser")
+            if (info.status === WebEngineLoadingInfo.LoadFailedStatus && SignIn.state === "browser")
                 status.text = qsTr("Page did not load: %1").arg(info.errorString)
             else
                 status.text = ""
