@@ -1,0 +1,111 @@
+/*
+ * Copyright (C) 2026 Vicy-DE <maier_victor@web.de>
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
+import QtQuick
+import QtWebEngine
+import org.asteroid.controls
+import Nemo.KeepAlive
+
+Rectangle {
+    id: root
+    color: "black"
+
+    property real zoom: 0.75
+
+    DisplayBlanking {
+        preventBlanking: true
+    }
+
+    WebEngineView {
+        id: web
+        anchors.fill: parent
+        anchors.topMargin: Dims.h(13)
+        anchors.bottomMargin: Dims.h(8)
+        anchors.leftMargin: Dims.w(4)
+        anchors.rightMargin: Dims.w(4)
+        visible: SignIn.state === "browser"
+        url: SignIn.url
+        zoomFactor: root.zoom
+        profile: WebEngineProfile {
+            offTheRecord: true
+        }
+        onNewWindowRequested: (request) => { web.url = request.requestedUrl }
+        onLoadingChanged: (info) => {
+            if (info.status === WebEngineView.LoadFailedStatus && SignIn.state === "browser")
+                status.text = qsTr("Page did not load: %1").arg(info.errorString)
+            else
+                status.text = ""
+        }
+    }
+
+    Row {
+        anchors.top: parent.top
+        anchors.topMargin: Dims.h(3)
+        anchors.horizontalCenter: parent.horizontalCenter
+        spacing: Dims.w(3)
+        IconButton {
+            width: Dims.l(10)
+            height: width
+            iconName: "ios-remove-circle-outline"
+            visible: SignIn.state === "browser"
+            onClicked: root.zoom = Math.max(0.4, root.zoom - 0.1)
+        }
+        IconButton {
+            width: Dims.l(10)
+            height: width
+            iconName: "ios-close-circle-outline"
+            onClicked: SignIn.close()
+        }
+        IconButton {
+            width: Dims.l(10)
+            height: width
+            iconName: "ios-add-circle-outline"
+            visible: SignIn.state === "browser"
+            onClicked: root.zoom = Math.min(1.5, root.zoom + 0.1)
+        }
+    }
+
+    Label {
+        id: status
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: Dims.h(2)
+        anchors.horizontalCenter: parent.horizontalCenter
+        width: Dims.w(60)
+        horizontalAlignment: Text.AlignHCenter
+        font.pixelSize: Dims.l(3.4)
+        elide: Text.ElideRight
+    }
+
+    Column {
+        anchors.centerIn: parent
+        width: Dims.w(72)
+        spacing: Dims.h(3)
+        visible: SignIn.state !== "browser"
+        Label {
+            width: parent.width
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.WordWrap
+            font.pixelSize: Dims.l(5.5)
+            text: SignIn.state === "error" ? qsTr("Sign-in failed") : SignIn.message.length ? SignIn.message : qsTr("Continue with ChatGPT")
+        }
+        Label {
+            width: parent.width
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.WordWrap
+            font.pixelSize: Dims.l(4.2)
+            visible: SignIn.state === "error"
+            text: SignIn.message
+        }
+        IconButton {
+            anchors.horizontalCenter: parent.horizontalCenter
+            visible: SignIn.state === "error"
+            iconName: "ios-refresh"
+            onClicked: SignIn.start()
+        }
+    }
+
+    HandWritingKeyboard {
+        anchors.fill: parent
+    }
+}

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Categories=Applications;
+Exec=asteroid-assistant
+Icon=ios-chatbubbles-outline
+X-Asteroid-Center-Color=#2E4A62
+X-Asteroid-Outer-Color=#0A1118

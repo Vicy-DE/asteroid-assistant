@@ -1,0 +1,6 @@
+event: response.created
+data: {"type":"response.created","response":{"id":"resp_3","status":"in_progress","model":"gpt-6.2-sol","output":[]},"sequence_number":0}
+
+event: response.failed
+data: {"type":"response.failed","response":{"id":"resp_3","status":"failed","model":"gpt-6.2-sol","error":{"code":"subscription_sharing_usage_limit_exceeded","message":"Usage limit reached","param":null,"type":"usage_limit"},"output":[]},"sequence_number":1}
+

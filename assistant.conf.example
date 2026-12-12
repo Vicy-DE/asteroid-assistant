@@ -1,0 +1,58 @@
+; Ask (asteroid-assistant) settings. API keys live in secrets.conf, not here.
+
+[main]
+; anthropic (Claude API key), openai (OpenAI API key) or chatgpt (Sign in with ChatGPT)
+provider=anthropic
+; Speech language: auto, or an ISO-639-1 code such as de or en
+language=auto
+; countdown (send after countdown_ms), always (wait for Send) or never (send at once)
+confirm=countdown
+countdown_ms=2000
+max_record_s=30
+mic_device=source.droid
+keep_last_audio=false
+history_turns=8
+history_keep_days=30
+history_keep_count=50
+setup_port=8080
+; Empty: built-in prompt for short spoken answers
+system_prompt_file=
+
+[anthropic]
+base_url=https://api.anthropic.com
+model=claude-opus-5-5
+effort=low
+max_tokens=4096
+api_version=2026-10-21
+; default: on a refusal the API retries on Anthropic's fallback model; off: no fallback
+fallbacks=default
+
+[openai]
+base_url=https://api.openai.com/v1
+model=gpt-6.2-sol
+effort=low
+verbosity=low
+max_output_tokens=4096
+
+[chatgpt]
+model=gpt-6.2-sol
+effort=low
+verbosity=low
+api_base_url=https://api.openai.com/v1
+auth_base_url=https://auth.openai.com
+port=1455
+app_name=Ask for AsteroidOS
+web_flags=
+
+[stt]
+; Any OpenAI-compatible /audio/transcriptions endpoint, also a self-hosted server
+base_url=https://api.openai.com/v1
+path=/audio/transcriptions
+model=gpt-transcribe
+; auto: languages[] for gpt-transcribe, language for other models
+language_field=auto
+prompt=
+keywords=
+format=flac
+; auto: stt_key if set, else openai_key for api.openai.com, else no key
+key=auto

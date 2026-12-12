@@ -1,0 +1,6 @@
+event: response.created
+data: {"type":"response.created","response":{"id":"resp_5","status":"in_progress","model":"gpt-6.2-sol","output":[]},"sequence_number":0}
+
+event: error
+data: {"type":"error","code":"rate_limit_exceeded","message":"Rate limit reached","param":null,"sequence_number":1}
+

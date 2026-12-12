@@ -1,0 +1,7 @@
+build/
+build-*/
+secrets.conf
+chatgpt.json
+*.flac
+!tests/data/*.flac
+__pycache__/
