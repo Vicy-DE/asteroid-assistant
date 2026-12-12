@@ -265,7 +265,6 @@ Item {
         visible: page.answering || page.recordingFrom("done")
 
         property bool follow: true
-        property bool programmatic: false
 
         Flickable {
             id: answerFlick
@@ -278,16 +277,9 @@ Item {
             clip: true
             boundsBehavior: Flickable.StopAtBounds
             onMovementStarted: answerView.follow = false
-            onContentYChanged: {
-                if (!answerView.programmatic && page.st === "streaming" && contentY < contentHeight - height - 4)
-                    answerView.follow = false
-            }
             function keepEnd() {
-                if (answerView.follow && contentHeight > height) {
-                    answerView.programmatic = true
-                    contentY = contentHeight - height
-                    answerView.programmatic = false
-                }
+                if (answerView.follow)
+                    contentY = Math.max(0, contentHeight - height)
             }
             onContentHeightChanged: keepEnd()
             onHeightChanged: keepEnd()
@@ -317,7 +309,19 @@ Item {
                 if (Assistant.state === "requesting") {
                     answerView.follow = true
                     answerFlick.contentY = 0
+                } else if (Assistant.state === "done") {
+                    Qt.callLater(answerView.settle)
                 }
+            }
+        }
+        // An answer read while it streamed stays at its end; one that finished
+        // while the screen was off is shown from the start.
+        function settle() {
+            if (Qt.application.state !== Qt.ApplicationActive) {
+                answerView.follow = false
+                answerFlick.contentY = 0
+            } else {
+                answerFlick.keepEnd()
             }
         }
         Row {
