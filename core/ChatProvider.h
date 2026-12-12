@@ -7,6 +7,7 @@
 #include "ChatTypes.h"
 #include "SseParser.h"
 
+#include <QElapsedTimer>
 #include <QHash>
 #include <QList>
 #include <QNetworkReply>
@@ -29,7 +30,7 @@ public:
     virtual void start(const ChatRequest &request) = 0;
     void cancel();
     bool isRunning() const { return m_running; }
-    void setIdleTimeout(int ms) { m_idle.setInterval(ms); }
+    void setIdleTimeout(int ms);
 
     // Feed recorded stream bytes without a network (tests and replay).
     void beginOffline();
@@ -70,6 +71,8 @@ private:
     QPointer<QNetworkReply> m_reply;
     SseParser m_sse;
     QTimer m_idle;
+    QElapsedTimer m_lastData;
+    int m_idleMs = 30000;
     QList<QSslError> m_sslErrors;
     QHash<QByteArray, QByteArray> m_headers;
     QByteArray m_errorBody;

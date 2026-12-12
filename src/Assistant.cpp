@@ -251,6 +251,9 @@ void Assistant::onRecorded(const QByteArray &pcm)
     if (m_state != State::Arming && m_state != State::Recording)
         return;
     const AudioUtil::Analysis a = AudioUtil::analyze(pcm, Recorder::sampleRate);
+    if (qEnvironmentVariableIsSet("ASTEROID_ASSISTANT_DEBUG"))
+        qDebug("recorded %lld ms: peak %.1f dB, floor %.1f dB, speech %d ms at %.1f dB",
+               qint64(pcm.size() / 32), a.peakDb, a.floorDb, a.speechMs, a.speechDb);
     if (!a.hasSpeech()) {
         setError(QStringLiteral("nospeech"), tr("Didn't catch that"), tr("Hold the button while you speak."),
                  QStringLiteral("none"));

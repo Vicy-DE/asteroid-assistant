@@ -32,9 +32,9 @@ Item {
         boundsBehavior: Flickable.StopAtBounds
         Column {
             id: column
-            y: Dims.h(9)
+            y: Dims.h(12)
             anchors.horizontalCenter: parent.horizontalCenter
-            width: Dims.w(74)
+            width: Dims.w(70)
             spacing: Dims.h(1.5)
 
             Label {
@@ -42,7 +42,7 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 font.pixelSize: Dims.l(4.4)
                 wrapMode: Text.WordWrap
-                text: Assistant.setupActive ? qsTr("Open on your phone (same Wi-Fi):") : qsTr("Phone setup")
+                text: Assistant.setupActive ? qsTr("Open on your phone:") : qsTr("Phone setup")
             }
             QrCode {
                 anchors.horizontalCenter: parent.horizontalCenter

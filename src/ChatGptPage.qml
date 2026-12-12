@@ -59,6 +59,15 @@ ScrollPage {
         visible: Assistant.chatgptSignedIn
         title: qsTr("Manage usage")
         value: "chatgpt.com/settings/usage"
+        onClicked: usageQr.visible = !usageQr.visible
+    }
+    QrCode {
+        id: usageQr
+        visible: false
+        anchors.horizontalCenter: parent.horizontalCenter
+        width: Dims.l(46)
+        height: width
+        text: "https://chatgpt.com/settings/usage"
     }
     SettingRow {
         visible: Assistant.chatgptSignedIn

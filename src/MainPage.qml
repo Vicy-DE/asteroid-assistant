@@ -81,7 +81,7 @@ Item {
             spacing: Dims.w(8)
             visible: !page.recording
             RoundButton {
-                iconName: "ios-time-outline"
+                iconName: "ios-chatboxes-outline"
                 diameter: Dims.l(12)
                 onClicked: layerStack.push(historyPage)
             }
@@ -199,10 +199,10 @@ Item {
         Flickable {
             id: transcriptFlick
             anchors.top: parent.top
-            anchors.topMargin: Dims.h(15)
+            anchors.topMargin: Dims.h(16)
             anchors.horizontalCenter: parent.horizontalCenter
-            width: Dims.w(74)
-            height: Dims.h(44)
+            width: Dims.w(70)
+            height: Dims.h(42)
             contentHeight: transcriptLabel.height
             clip: true
             Label {
@@ -221,9 +221,9 @@ Item {
         }
         Row {
             anchors.bottom: parent.bottom
-            anchors.bottomMargin: Dims.h(9)
+            anchors.bottomMargin: Dims.h(12)
             anchors.horizontalCenter: parent.horizontalCenter
-            spacing: Dims.w(3)
+            spacing: Dims.w(2)
             RoundButton {
                 iconName: "ios-close"
                 caption: qsTr("Cancel")
@@ -270,10 +270,10 @@ Item {
         Flickable {
             id: answerFlick
             anchors.top: parent.top
-            anchors.topMargin: Dims.h(14)
+            anchors.topMargin: Dims.h(16)
             anchors.horizontalCenter: parent.horizontalCenter
-            width: Dims.w(74)
-            height: Dims.h(page.st === "done" ? 56 : 72)
+            width: Dims.w(70)
+            height: Dims.h(page.st === "done" ? 50 : 70)
             contentHeight: answerColumn.height
             clip: true
             boundsBehavior: Flickable.StopAtBounds
@@ -282,13 +282,15 @@ Item {
                 if (!answerView.programmatic && page.st === "streaming" && contentY < contentHeight - height - 4)
                     answerView.follow = false
             }
-            onContentHeightChanged: {
+            function keepEnd() {
                 if (answerView.follow && contentHeight > height) {
                     answerView.programmatic = true
                     contentY = contentHeight - height
                     answerView.programmatic = false
                 }
             }
+            onContentHeightChanged: keepEnd()
+            onHeightChanged: keepEnd()
             Column {
                 id: answerColumn
                 width: parent.width
@@ -320,7 +322,7 @@ Item {
         }
         Row {
             anchors.bottom: parent.bottom
-            anchors.bottomMargin: Dims.h(5)
+            anchors.bottomMargin: Dims.h(9)
             anchors.horizontalCenter: parent.horizontalCenter
             spacing: Dims.w(4)
             visible: page.st === "done" || page.recordingFrom("done")
@@ -338,7 +340,7 @@ Item {
             }
             RoundButton {
                 opacity: page.recording ? 0 : 1
-                iconName: Assistant.canContinue ? "ios-arrow-round-forward" : "ios-time-outline"
+                iconName: Assistant.canContinue ? "ios-arrow-round-forward" : "ios-chatboxes-outline"
                 diameter: Dims.l(12)
                 caption: Assistant.canContinue ? qsTr("More") : qsTr("History")
                 onClicked: Assistant.canContinue ? Assistant.continueAnswer() : layerStack.push(historyPage)

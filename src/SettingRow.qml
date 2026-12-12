@@ -11,7 +11,6 @@ Item {
 
     property string title
     property string value
-    property bool enabled: true
     signal clicked()
 
     width: parent ? parent.width : Dims.w(76)
@@ -48,7 +47,6 @@ Item {
     MouseArea {
         id: area
         anchors.fill: parent
-        enabled: row.enabled
         onClicked: row.clicked()
     }
 }

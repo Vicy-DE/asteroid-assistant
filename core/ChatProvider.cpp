@@ -12,9 +12,14 @@ ChatProvider::ChatProvider(QNetworkAccessManager *nam, QObject *parent)
 {
     qRegisterMetaType<ChatResult>();
     qRegisterMetaType<ChatError>();
-    m_idle.setSingleShot(true);
-    m_idle.setInterval(30000);
+    m_idle.setInterval(1000);
     connect(&m_idle, &QTimer::timeout, this, &ChatProvider::onIdle);
+}
+
+void ChatProvider::setIdleTimeout(int ms)
+{
+    m_idleMs = ms;
+    m_idle.setInterval(qBound(20, ms / 4, 1000));
 }
 
 ChatProvider::~ChatProvider()
@@ -82,6 +87,7 @@ void ChatProvider::send(QNetworkRequest request, const QByteArray &body)
     connect(m_reply, &QNetworkReply::sslErrors, this, [this](const QList<QSslError> &errors) {
         m_sslErrors = errors;
     });
+    m_lastData.start();
     m_idle.start();
 }
 
@@ -124,10 +130,12 @@ void ChatProvider::onReadyRead()
         return;
     if (!m_status)
         onMetaData();
-    m_idle.start();
     const QByteArray data = m_reply->readAll();
     if (data.isEmpty())
         return;
+    if (qEnvironmentVariableIsSet("ASTEROID_ASSISTANT_DEBUG"))
+        qDebug("data: %lld bytes after %lld ms", qint64(data.size()), m_lastData.elapsed());
+    m_lastData.start();
     m_gotData = true;
     if (m_errorMode) {
         if (m_errorBody.size() < 65536)
@@ -195,7 +203,9 @@ void ChatProvider::onFinished()
 
 void ChatProvider::onIdle()
 {
-    if (m_reply && !m_settled) {
+    if (qEnvironmentVariableIsSet("ASTEROID_ASSISTANT_DEBUG"))
+        qDebug("idle check: reply=%d settled=%d elapsed=%lld limit=%d", m_reply ? 1 : 0, m_settled, m_lastData.elapsed(), m_idleMs);
+    if (m_reply && !m_settled && m_lastData.elapsed() >= m_idleMs) {
         m_stalled = true;
         m_reply->abort();
     }

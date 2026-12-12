@@ -13,7 +13,7 @@ Item {
     property alias iconName: icon.name
     property string caption: ""
     property color fill: "#33FFFFFF"
-    property real diameter: Dims.l(15)
+    property real diameter: Dims.l(14)
     signal clicked()
 
     width: Math.max(diameter, label.implicitWidth)
