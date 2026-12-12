@@ -41,7 +41,7 @@ int main(int argc, char *argv[])
     QQuickView view;
     view.setTitle(QStringLiteral("Ask"));
     view.setResizeMode(QQuickView::SizeRootObjectToView);
-    view.rootContext()->setContextProperty(QStringLiteral("SignIn"), &controller);
+    view.rootContext()->setContextProperty(QStringLiteral("signIn"), &controller);
     QObject::connect(view.engine(), &QQmlEngine::quit, &app, &QGuiApplication::quit);
     view.setSource(QUrl(QStringLiteral("qrc:/Signin/SignIn.qml")));
     view.resize(app.primaryScreen()->size());

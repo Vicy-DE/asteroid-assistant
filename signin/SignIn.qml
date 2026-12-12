@@ -26,9 +26,9 @@ Rectangle {
         anchors.bottomMargin: inputPanel.active ? root.height * 0.52 : Dims.h(8)
         anchors.leftMargin: Dims.w(4)
         anchors.rightMargin: Dims.w(4)
-        visible: SignIn.state === "browser"
+        visible: signIn.state === "browser"
         // The default profile is off-the-record: nothing of the sign-in stays on disk.
-        url: SignIn.url
+        url: signIn.url
         zoomFactor: root.zoom
         settings.javascriptCanAccessClipboard: false
         settings.pluginsEnabled: false
@@ -36,7 +36,7 @@ Rectangle {
         settings.showScrollBars: false
         onNewWindowRequested: (request) => { web.url = request.requestedUrl }
         onLoadingChanged: (info) => {
-            if (info.status === WebEngineLoadingInfo.LoadFailedStatus && SignIn.state === "browser")
+            if (info.status === WebEngineLoadingInfo.LoadFailedStatus && signIn.state === "browser")
                 status.text = qsTr("Page did not load: %1").arg(info.errorString)
             else
                 status.text = ""
@@ -52,20 +52,20 @@ Rectangle {
             width: Dims.l(10)
             height: width
             iconName: "ios-remove-circle-outline"
-            visible: SignIn.state === "browser"
+            visible: signIn.state === "browser"
             onClicked: root.zoom = Math.max(0.4, root.zoom - 0.1)
         }
         IconButton {
             width: Dims.l(10)
             height: width
             iconName: "ios-close-circle-outline"
-            onClicked: SignIn.close()
+            onClicked: signIn.close()
         }
         IconButton {
             width: Dims.l(10)
             height: width
             iconName: "ios-add-circle-outline"
-            visible: SignIn.state === "browser"
+            visible: signIn.state === "browser"
             onClicked: root.zoom = Math.min(1.5, root.zoom + 0.1)
         }
     }
@@ -85,27 +85,27 @@ Rectangle {
         anchors.centerIn: parent
         width: Dims.w(72)
         spacing: Dims.h(3)
-        visible: SignIn.state !== "browser"
+        visible: signIn.state !== "browser"
         Label {
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.WordWrap
             font.pixelSize: Dims.l(5.5)
-            text: SignIn.state === "error" ? qsTr("Sign-in failed") : SignIn.message.length ? SignIn.message : qsTr("Continue with ChatGPT")
+            text: signIn.state === "error" ? qsTr("Sign-in failed") : signIn.message.length ? signIn.message : qsTr("Continue with ChatGPT")
         }
         Label {
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.WordWrap
             font.pixelSize: Dims.l(4.2)
-            visible: SignIn.state === "error"
-            text: SignIn.message
+            visible: signIn.state === "error"
+            text: signIn.message
         }
         IconButton {
             anchors.horizontalCenter: parent.horizontalCenter
-            visible: SignIn.state === "error"
+            visible: signIn.state === "error"
             iconName: "ios-refresh"
-            onClicked: SignIn.start()
+            onClicked: signIn.start()
         }
     }
 
