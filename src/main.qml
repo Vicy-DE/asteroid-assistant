@@ -16,6 +16,9 @@ Application {
     centerColor: "#10202E"
     outerColor: "#000000"
 
+    readonly property bool screenOn: blanking.status === DisplayBlanking.On
+                                     && Qt.application.state === Qt.ApplicationActive
+
     // Hold the CPU awake only while recording, transcribing or streaming.
     KeepAlive {
         enabled: Assistant.busy
@@ -42,7 +45,7 @@ Application {
         function onListening() { pressFeedback.play() }
         function onRecordingAlmostFull() { pressFeedback.play() }
         function onAnswerReady() {
-            if (blanking.status !== DisplayBlanking.On || Qt.application.state !== Qt.ApplicationActive)
+            if (!app.screenOn)
                 doneFeedback.play()
         }
     }

@@ -317,7 +317,7 @@ Item {
         // An answer read while it streamed stays at its end; one that finished
         // while the screen was off is shown from the start.
         function settle() {
-            if (Qt.application.state !== Qt.ApplicationActive) {
+            if (!app.screenOn) {
                 answerView.follow = false
                 answerFlick.contentY = 0
             } else {
