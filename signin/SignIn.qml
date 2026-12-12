@@ -8,20 +8,9 @@ import QtWebEngine
 import org.asteroid.controls
 import Nemo.KeepAlive
 
-Application {
+Rectangle {
     id: root
-
-    centerColor: "#000000"
-    outerColor: "#000000"
-    leftIndicVisible: false
-    topIndicVisible: false
-    // The launcher keeps edge swipes otherwise, which swallows taps on the top
-    // row. It only takes effect once the window's surface exists.
-    Timer {
-        interval: 500
-        running: true
-        onTriggered: root.overridesSystemGestures = true
-    }
+    color: "black"
 
     property real zoom: 0.75
 
@@ -55,9 +44,18 @@ Application {
         }
     }
 
+    // Below the band at the top edge that the launcher keeps for its swipes.
+    Rectangle {
+        anchors.centerIn: controls
+        width: controls.width + Dims.w(6)
+        height: controls.height + Dims.h(2)
+        radius: height / 2
+        color: "#DD000000"
+    }
     Row {
+        id: controls
         anchors.top: parent.top
-        anchors.topMargin: Dims.h(3)
+        anchors.topMargin: Dims.h(11)
         anchors.horizontalCenter: parent.horizontalCenter
         spacing: Dims.w(3)
         IconButton {
