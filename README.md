@@ -77,7 +77,7 @@ The page is also served on the watch's Bluetooth tethering address
 (192.168.0.1) for a device connected to the watch that way.
 
 You can also type a key on the watch (**Settings → Enter a key on the watch**),
-with the handwriting keyboard. It is slow; the phone page is easier.
+with the on-screen keyboard. It is slow; the phone page is easier.
 
 The keys are stored in `/home/ceres/.config/asteroid-assistant/secrets.conf`,
 readable only by the watch user (mode 0600). Ask refuses the file if its
@@ -87,8 +87,8 @@ image.
 ### Continue with ChatGPT (on the watch)
 
 **Settings → ChatGPT account → Continue with ChatGPT** opens the sign-in page of
-OpenAI on the watch. Sign in with email and password (the handwriting keyboard
-appears for the fields; the + and − buttons zoom the page). After the sign-in,
+OpenAI on the watch. Sign in with email and password (the keyboard appears for the
+fields; the + and − buttons zoom the page). After the sign-in,
 Ask opens again and shows "You're using your ChatGPT plan".
 
 - This uses OpenAI's [Sign in with ChatGPT](https://developers.openai.com/siwc/token-sharing-open-source/sign-in)

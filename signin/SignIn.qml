@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-only
  */
 import QtQuick
+import QtQuick.VirtualKeyboard
 import QtWebEngine
 import org.asteroid.controls
 import Nemo.KeepAlive
@@ -21,7 +22,8 @@ Rectangle {
         id: web
         anchors.fill: parent
         anchors.topMargin: Dims.h(13)
-        anchors.bottomMargin: Dims.h(8)
+        // With the keyboard open the page shrinks, so the focused field scrolls into view.
+        anchors.bottomMargin: inputPanel.active ? root.height * 0.52 : Dims.h(8)
         anchors.leftMargin: Dims.w(4)
         anchors.rightMargin: Dims.w(4)
         visible: SignIn.state === "browser"
@@ -104,7 +106,16 @@ Rectangle {
         }
     }
 
-    HandWritingKeyboard {
-        anchors.fill: parent
+    // The keyboard of the Wi-Fi password entry in Settings; it opens for the login fields.
+    InputPanel {
+        id: inputPanel
+        z: 99
+        visible: active
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.topMargin: -Dims.h(25)
+        height: Dims.h(100)
+        width: Dims.w(100)
+        externalLanguageSwitchEnabled: false
     }
 }
