@@ -60,6 +60,7 @@ void SignInController::start()
 
 void SignInController::finish()
 {
+    qInfo("sign-in page closing, opening Ask");
     QProcess::startDetached(QStringLiteral("/usr/bin/asteroid-assistant"), {});
     QTimer::singleShot(3000, qApp, &QCoreApplication::quit);
 }

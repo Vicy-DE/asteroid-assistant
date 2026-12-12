@@ -8,9 +8,15 @@ import QtWebEngine
 import org.asteroid.controls
 import Nemo.KeepAlive
 
-Rectangle {
+Application {
     id: root
-    color: "black"
+
+    centerColor: "#000000"
+    outerColor: "#000000"
+    leftIndicVisible: false
+    topIndicVisible: false
+    // The launcher keeps edge swipes otherwise, which swallows taps on the top row.
+    overridesSystemGestures: true
 
     property real zoom: 0.75
 
@@ -54,7 +60,6 @@ Rectangle {
             height: width
             iconName: "ios-remove-circle-outline"
             visible: signIn.state === "browser"
-        onVisibleChanged: if (!visible) stop()
             onClicked: root.zoom = Math.max(0.4, root.zoom - 0.1)
         }
         IconButton {
@@ -68,7 +73,6 @@ Rectangle {
             height: width
             iconName: "ios-add-circle-outline"
             visible: signIn.state === "browser"
-        onVisibleChanged: if (!visible) stop()
             onClicked: root.zoom = Math.min(1.5, root.zoom + 0.1)
         }
     }
