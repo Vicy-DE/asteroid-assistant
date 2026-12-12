@@ -16,10 +16,11 @@ Developed on a Fossil Gen 6 (hoki). The package is `asteroid-assistant`; the
 launcher shows it as **Ask**.
 
 **Status (version 0.1):** recording, transcription upload, streaming
-answers, history, the phone setup page and the ChatGPT sign-in protocol were
-tested on the watch against a local mock of the three services
-(`tools/mock-provider.py`), not yet with real accounts. The on-watch sign-in
-page (Qt WebEngine) is written but not yet built and tested.
+answers, history, the phone setup page and the ChatGPT sign-in (also the
+on-watch sign-in page) were tested on the watch against a local mock of the
+three services (`tools/mock-provider.py`), not yet with real accounts. OpenAI's
+real sign-in page opens in the on-watch page ("Sign in to ChatGPT – To continue
+to Ask for AsteroidOS"); a complete sign-in with a real account is untested.
 
 ## Using it
 
@@ -103,8 +104,11 @@ Ask opens again and shows "You're using your ChatGPT plan".
   **Forget account** also removes the watch's registration; you can disconnect
   the app in your ChatGPT settings as well.
 - The sign-in page is an embedded browser (Qt WebEngine), in the separate
-  package `asteroid-assistant-signin`. It is started only for the sign-in and
-  its memory is released afterwards. OpenAI's guide asks apps to use the
+  package `asteroid-assistant-signin`. It is started only for the sign-in
+  (about 160 MB while it is open) and all of its memory is released when it
+  closes. It draws pages in software (`chatgpt/web_flags`, default
+  `--disable-gpu --enable-low-end-device-mode --renderer-process-limit=1`) and
+  runs without Chromium's sandbox when the kernel has no user namespaces. OpenAI's guide asks apps to use the
   system browser and warns that sign-in can be refused in embedded browsers;
   AsteroidOS has no other browser. "Sign in with Google" usually refuses
   embedded browsers: use email and password. If the page does not work for
