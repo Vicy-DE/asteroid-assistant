@@ -27,10 +27,13 @@ Rectangle {
         anchors.leftMargin: Dims.w(4)
         anchors.rightMargin: Dims.w(4)
         visible: SignIn.state === "browser"
+        // The default profile is off-the-record: nothing of the sign-in stays on disk.
         url: SignIn.url
         zoomFactor: root.zoom
-        // A profile without a storage name keeps nothing on disk.
-        profile: WebEngineProfile {}
+        settings.javascriptCanAccessClipboard: false
+        settings.pluginsEnabled: false
+        settings.pdfViewerEnabled: false
+        settings.showScrollBars: false
         onNewWindowRequested: (request) => { web.url = request.requestedUrl }
         onLoadingChanged: (info) => {
             if (info.status === WebEngineLoadingInfo.LoadFailedStatus && SignIn.state === "browser")

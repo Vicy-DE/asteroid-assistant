@@ -5,6 +5,7 @@
 #include "Config.h"
 #include "SignInController.h"
 
+#include <QFile>
 #include <QGuiApplication>
 #include <QQmlContext>
 #include <QQmlEngine>
@@ -17,8 +18,18 @@
 int main(int argc, char *argv[])
 {
     const Config config = Config::load();
-    if (qEnvironmentVariableIsEmpty("QTWEBENGINE_CHROMIUM_FLAGS") && !config.chatgpt.webFlags.isEmpty())
-        qputenv("QTWEBENGINE_CHROMIUM_FLAGS", config.chatgpt.webFlags.toUtf8());
+    // libhybris EGL cannot share textures with Chromium's GPU process: draw
+    // the page in software and keep a single renderer process.
+    if (qEnvironmentVariableIsEmpty("QTWEBENGINE_CHROMIUM_FLAGS")) {
+        const QString flags = config.chatgpt.webFlags.isEmpty()
+                                  ? QStringLiteral("--disable-gpu --enable-low-end-device-mode --renderer-process-limit=1")
+                                  : config.chatgpt.webFlags;
+        qputenv("QTWEBENGINE_CHROMIUM_FLAGS", flags.toUtf8());
+    }
+    // Chromium's sandbox needs user namespaces (CONFIG_USER_NS).
+    if (!QFile::exists(QStringLiteral("/proc/self/ns/user")))
+        qputenv("QTWEBENGINE_DISABLE_SANDBOX", "1");
+    qunsetenv("NOTIFY_SOCKET");
     QCoreApplication::setAttribute(Qt::AA_ShareOpenGLContexts);
     QtWebEngineQuick::initialize();
 
