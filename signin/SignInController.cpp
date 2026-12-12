@@ -54,6 +54,7 @@ void SignInController::start()
         return;
     }
     m_url = m_flow->authorizeUrl();
+    emit urlChanged();
     set(QStringLiteral("browser"));
 }
 

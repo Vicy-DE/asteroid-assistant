@@ -27,6 +27,7 @@ Rectangle {
         anchors.leftMargin: Dims.w(4)
         anchors.rightMargin: Dims.w(4)
         visible: signIn.state === "browser"
+        onVisibleChanged: if (!visible) stop()
         // The default profile is off-the-record: nothing of the sign-in stays on disk.
         url: signIn.url
         zoomFactor: root.zoom
@@ -53,6 +54,7 @@ Rectangle {
             height: width
             iconName: "ios-remove-circle-outline"
             visible: signIn.state === "browser"
+        onVisibleChanged: if (!visible) stop()
             onClicked: root.zoom = Math.max(0.4, root.zoom - 0.1)
         }
         IconButton {
@@ -66,6 +68,7 @@ Rectangle {
             height: width
             iconName: "ios-add-circle-outline"
             visible: signIn.state === "browser"
+        onVisibleChanged: if (!visible) stop()
             onClicked: root.zoom = Math.min(1.5, root.zoom + 0.1)
         }
     }
